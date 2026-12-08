@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakura Japan Store | Genuine Japanese products in Sri Lanka</title>
+<meta name="description" content="Genuine Japanese products delivered island-wide in Sri Lanka. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='4' fill='%23e60033'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff4f2;--ink:#17203a;--red:#e60033;--soft:#f6d9d9;--mute:#5d6580;--line:rgba(23,32,58,.18)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.6 'Zen Kaku Gothic New',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Shippori Mincho',serif}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px 5vw;background:rgba(255,244,242,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:800 22px 'Shippori Mincho';text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--red);display:block;animation:pulse 3s infinite}
+nav a.l{text-decoration:none;font-weight:500;position:relative}
+nav a.l:after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--red);transition:width .3s}
+nav a.l:hover:after{width:100%}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:11px 20px;font-weight:700;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{padding:8px 14px}.btn[disabled],.btn.off{background:#999;pointer-events:none}
+.hero{position:relative;min-height:88vh;display:grid;align-items:center;padding:6vh 5vw;overflow:hidden}
+.sun{position:absolute;right:-8vw;top:50%;width:min(60vw,640px);aspect-ratio:1;border-radius:50%;background:var(--red);transform:translateY(120%);animation:rise 1.8s cubic-bezier(.2,.8,.2,1) .2s forwards}
+.sun:before,.sun:after{content:"";position:absolute;inset:-8%;border-radius:50%;border:2px solid var(--red);opacity:.4;animation:ring 4s infinite}
+.sun:after{animation-delay:2s}
+.vt{position:absolute;right:4vw;top:12vh;writing-mode:vertical-rl;font:800 clamp(28px,5vw,64px) 'Shippori Mincho';color:#fff;letter-spacing:.15em;z-index:2;opacity:0;animation:fade 1s 1.4s forwards}
+.hero .tx{position:relative;z-index:2;max-width:640px}
+.hero h1{font-size:clamp(40px,7.5vw,92px);line-height:1.02;font-weight:800}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero p{margin:22px 0 28px;font-size:19px;max-width:46ch;color:var(--mute)}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5}
+.mq{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:12px 0;font:600 18px 'Shippori Mincho'}
+.mq div{display:inline-block;animation:mq 28s linear infinite}.mq span{margin:0 28px}
+section{padding:80px 5vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.sh h2{font-size:clamp(30px,5vw,52px);line-height:1.1}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{padding:10px 14px;border:2px solid var(--ink);background:#fff;min-width:200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{padding:7px 16px;border:2px solid var(--ink);background:none;cursor:pointer;font-weight:500;transition:.2s}
+.chip.on,.chip:hover{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{perspective:800px;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.card.in{opacity:1;transform:none}
+.cin{border:2px solid var(--ink);background:#fff;transition:transform .15s,box-shadow .3s;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));height:100%;display:flex;flex-direction:column}
+.card:hover .cin{box-shadow:10px 10px 0 var(--red)}
+.im{position:relative;aspect-ratio:1;background:var(--soft);overflow:hidden;display:grid;place-items:center;font-size:84px}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .6s}
+.im img+img{opacity:0}.card:hover .im img:first-of-type:not(:last-of-type){opacity:0}.card:hover .im img+img{opacity:1}
+.card:hover .im img{transform:scale(1.07)}
+.hanko{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:700 12px 'Shippori Mincho';padding:4px 8px;z-index:2;transform:rotate(-4deg)}
+.inf{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.inf small{color:var(--mute)}.inf h3{font-size:19px;line-height:1.25}.inf p{font-size:14px;color:var(--mute);flex:1}
+.pr{font:800 22px 'Shippori Mincho';display:flex;gap:10px;align-items:baseline}
+.pr s{font:400 14px 'Zen Kaku Gothic New';color:var(--mute)}
+.empty{padding:60px;text-align:center;border:2px dashed var(--line)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:2px solid var(--ink);background:#fff}
+.feat div{padding:28px;border-right:2px solid var(--ink)}.feat div:last-child{border:0}
+.feat h3{font-size:22px;margin-bottom:6px}.feat b{font-size:34px;display:block;color:var(--red)}
+footer{background:var(--ink);color:var(--paper);padding:40px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer>a{opacity:.7}.soc{display:flex;gap:10px;flex-wrap:wrap}.soc a{border:2px solid var(--paper);padding:8px 14px;text-decoration:none;font-weight:700;transition:.25s}.soc a:hover{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-4px) rotate(-3deg)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:pulse 2.4s infinite;text-decoration:none;font-size:28px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,100px);background:var(--ink);color:#fff;padding:12px 22px;z-index:99;transition:transform .4s}
+#toast.on{transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:rgba(23,32,58,.7);z-index:50;display:none;place-items:center;padding:16px}
+.ov.on{display:grid}
+.pn{background:var(--paper);border:2px solid var(--ink);width:min(1000px,100%);max-height:92vh;overflow:auto;padding:24px;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.pn.s{width:min(380px,100%)}
+.ad{display:grid;grid-template-columns:260px 1fr;gap:24px}
+.ad ul{list-style:none;padding:0;max-height:60vh;overflow:auto;border:2px solid var(--ink);background:#fff}
+.ad li{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.ad li b{flex:1;cursor:pointer}.ad li button{border:0;background:none;cursor:pointer;font-size:16px}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm label{display:grid;gap:4px;font-size:14px;font-weight:700}.fm .w{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{padding:9px;border:2px solid var(--ink);background:#fff;font-weight:400}
+.th{display:flex;gap:8px;flex-wrap:wrap}.th div{position:relative;width:70px;height:70px;background:var(--soft) center/cover}
+.th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@keyframes rise{to{transform:translateY(-50%)}}@keyframes up{to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}
+@keyframes ring{0%{transform:scale(.95);opacity:.5}100%{transform:scale(1.25);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.12)}}@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+@media(max-width:760px){nav a.hm{display:none}.ad,.fm{grid-template-columns:1fr}.sun{right:-30vw;width:90vw}.vt{display:none}.feat div{border-right:0;border-bottom:2px solid var(--ink)}}
+@media(max-width:900px){section{padding:56px 5vw}.hero{min-height:80vh}.sun{right:-20vw;width:70vw}.tools input,.tools select{min-width:0;flex:1}.tools{width:100%}}
+@media(max-width:600px){nav{gap:10px;padding:10px 4vw}nav a.l{font-size:14px}.logo{font-size:18px}#navwa{font-size:0;padding:8px 12px}#navwa:before{content:"WhatsApp";font-size:13px}
+.hero{padding:40px 5vw 60px}.hero p{font-size:16px}.hero .btn{flex:1;text-align:center}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-5vw;padding-bottom:6px}.chip{white-space:nowrap}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}.im{font-size:56px}.inf{padding:10px}.inf h3{font-size:15px}.inf p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pr{font-size:17px;flex-wrap:wrap;gap:4px}.inf .btn{padding:9px 6px;font-size:13px;text-align:center}.card:hover .cin{box-shadow:5px 5px 0 var(--red)}
+footer{flex-direction:column;padding-bottom:90px}.pn{padding:16px}.wa{right:14px;bottom:14px}.mq{font-size:15px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style></head>
+<body>
+<canvas id="petals"></canvas>
+<nav><a class="logo" href="#top"><i></i>Sakura Japan</a><a class="l" href="#shop">Shop</a><a class="l" href="#shop" onclick="cat='Spare Parts';render()">Spare parts</a><a class="l hm" href="#why">Why us</a><a class="btn sm" id="navwa" target="_blank" rel="noopener">Chat on WhatsApp</a></nav>
+
+<header class="hero" id="top">
+ <div class="sun"></div><div class="vt">日本から</div>
+ <div class="tx"><h1 id="ttl">Japan, delivered to your door.</h1>
+ <p>Skincare, snacks, gadgets and home goods straight from Japan. Pick what you like and order in one tap on WhatsApp.</p>
+ <div class="row"><a class="btn" href="#shop">Shop products</a><a class="btn ghost" href="#why">How it works</a></div></div>
+</header>
+<div class="mq"><div id="mq"></div></div>
+
+<section id="shop">
+ <div class="sh"><h2>All products</h2><div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products"><select id="sort" aria-label="Sort"><option value="">Newest first</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option></select></div></div>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="why" style="padding-top:0"><div class="feat">
+ <div><b data-n="100">0</b><h3>% genuine</h3><p>Every item is sourced from Japan.</p></div>
+ <div><b data-n="25">0</b><h3>districts covered</h3><p>Island-wide delivery.</p></div>
+ <div><b data-n="1">0</b><h3>tap to order</h3><p>Press Buy and we reply on WhatsApp.</p></div>
+</div></section>
+
+<footer><div><div class="serif" style="font-size:24px">Sakura Japan Store</div><small>© <span id="yr"></span> All rights reserved</small></div><div class="soc" id="soc"></div><a href="#admin" id="adm">Manage store</a></footer>
+<a class="wa" id="fwa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div id="toast"></div>
+
+<div class="ov" id="login"><form class="pn s" onsubmit="return login(event)"><h3>Store admin</h3><p style="margin:8px 0">Enter your admin password.</p><input id="pw" type="password" style="width:100%;padding:10px;border:2px solid var(--ink)" autocomplete="current-password"><div class="bar"><button class="btn">Open</button><button type="button" class="btn ghost" onclick="closeOv()">Cancel</button></div></form></div>
+
+<div class="ov" id="admin"><div class="pn"><div style="display:flex;justify-content:space-between"><h2>Manage products</h2><button class="btn ghost sm" onclick="closeOv()">Close</button></div>
+<div class="ad" style="margin-top:16px"><div><button class="btn sm" style="width:100%;margin-bottom:10px" onclick="newP()">+ Add product</button><ul id="al"></ul>
+<label class="fm" style="margin-top:12px"><label>WhatsApp number (with country code)<input id="wa" placeholder="94771234567"></label></label>
+<div class="bar"><button class="btn ghost sm" onclick="exp()">Export JSON</button><label class="btn ghost sm" style="cursor:pointer">Import<input type="file" accept=".json" hidden onchange="imp(this)"></label><button class="btn ghost sm" onclick="rst()">Reset</button></div></div>
+<form class="fm" onsubmit="return saveP(event)"><label class="w">Name<input id="f_name" required></label>
+<label>Price (Rs.)<input id="f_price" type="number" min="0" required></label><label>Old price (optional)<input id="f_old" type="number" min="0"></label>
+<label>Category<input id="f_cat" list="cats" required></label><datalist id="cats"></datalist>
+<label>Badge (e.g. New, Hot)<input id="f_badge"></label><label>Availability<select id="f_stock"><option value="1">In stock</option><option value="0">Sold out</option></select></label>
+<label class="w">Description<textarea id="f_desc" rows="3"></textarea></label>
+<div class="w"><b style="font-size:14px">Images (first one is the main image)</b><div class="th" id="th" style="margin:8px 0"></div>
+<div class="bar" style="margin:0"><label class="btn ghost sm" style="cursor:pointer">Upload photos<input type="file" accept="image/*" multiple hidden onchange="up(this)"></label><input id="f_url" placeholder="or image path / URL" style="flex:1;padding:8px;border:2px solid var(--ink)"><button type="button" class="btn sm" onclick="addUrl()">Add</button></div></div>
+<div class="w bar"><button class="btn">Save product</button></div></form></div></div></div>
+
+<script>
+const CFG={wa:"94771234567",pass:"admin123",social:{Facebook:"https://facebook.com/yourpage",Instagram:"https://instagram.com/yourpage",TikTok:"https://tiktok.com/@yourpage",YouTube:"https://youtube.com/@yourpage",WhatsApp:""}};
+const SC={Facebook:"#1877f2",Instagram:"#e1306c",TikTok:"#00c2c7",YouTube:"#ff0000",WhatsApp:"#25d366"}; // change both, see notes
+const EMO={Skincare:"🧴",Snacks:"🍡",Electronics:"🎧",Home:"🍵",Toys:"🧸",Fashion:"👘","Spare Parts":"🔧"};
+const DEF=[
+{id:"p1",name:"Hada Labo Gokujyun Lotion",price:3490,old:3990,cat:"Skincare",badge:"Best seller",stock:1,desc:"Hyaluronic acid lotion for deep daily hydration.",images:["images/hada-labo-gokujyun-lotion.jpg"]},
+{id:"p2",name:"Kit Kat Matcha Box",price:1890,cat:"Snacks",badge:"New",stock:1,desc:"Crunchy wafers coated in Uji matcha chocolate.",images:["images/kit-kat-matcha-box.jpg"]},
+{id:"p3",name:"Muji Aroma Diffuser",price:12900,old:14500,cat:"Home",stock:1,desc:"Quiet ultrasonic diffuser with soft light.",images:["images/muji-aroma-diffuser.jpg"]},
+{id:"p4",name:"Tenugui Cotton Towel",price:1450,cat:"Fashion",stock:1,desc:"Hand-dyed wave pattern, quick drying.",images:["images/tenugui-cotton-towel.jpg"]},
+{id:"p5",name:"Sanrio Plush Cinnamoroll",price:4200,cat:"Toys",badge:"Hot",stock:0,desc:"Soft 25cm plush, official licence.",images:["images/sanrio-plush-cinnamoroll.jpg"]},
+{id:"p6",name:"Panasonic Beard Trimmer",price:15800,cat:"Electronics",stock:1,desc:"Washable, 40 length settings.",images:["images/panasonic-beard-trimmer.jpg"]},
+{id:"p7",name:"NGK Iridium Spark Plugs (set of 4)",price:9800,cat:"Spare Parts",badge:"Japan made",stock:1,desc:"Long-life iridium plugs. Message us your vehicle model and we will confirm the fit.",images:["images/ngk-iridium-spark-plugs-set-of-4.jpg"]},
+{id:"p8",name:"Denso Oil Filter",price:2450,cat:"Spare Parts",stock:1,desc:"High-flow oil filter for Japanese cars. Share your model and year to check fit.",images:["images/denso-oil-filter.jpg"]},
+{id:"p9",name:"Front Brake Pad Set",price:8900,old:10500,cat:"Spare Parts",badge:"Sale",stock:1,desc:"Low-dust ceramic pads, quiet braking. Fit depends on model.",images:["images/front-brake-pad-set.jpg"]},
+{id:"p10",name:"Engine Air Filter",price:3200,cat:"Spare Parts",stock:1,desc:"Keeps dust out and protects your engine. Send us your vehicle details.",images:["images/engine-air-filter.jpg"]},
+{id:"p11",name:"Silicone Wiper Blades (pair)",price:3600,cat:"Spare Parts",stock:1,desc:"Streak-free wipes in heavy rain. Sizes available on request.",images:["images/silicone-wiper-blades-pair.jpg"]},
+{id:"p12",name:"LED Headlight Bulbs H4 (pair)",price:7400,cat:"Spare Parts",badge:"Hot",stock:1,desc:"Bright white light, plug-and-play install.",images:["images/led-headlight-bulbs-h4-pair.jpg"]},
+{id:"p13",name:"Engine Oil 0W-20 (4L)",price:14500,cat:"Spare Parts",stock:1,desc:"Fully synthetic oil for hybrid and petrol engines.",images:["images/engine-oil-0w-20-4l.jpg"]}];
+let D={wa:CFG.wa,products:[]},cat="All",ed=null;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>"Rs. "+Number(n).toLocaleString("en-LK"),wl=t=>`https://wa.me/${D.wa.replace(/\D/g,"")}?text=${encodeURIComponent(t)}`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
+async function load(){
+ try{const l=localStorage.getItem("sakura");if(l){D=JSON.parse(l);return}}catch(e){}
+ try{const r=await fetch("products.json",{cache:"no-store"});if(r.ok){D=await r.json();return}}catch(e){}
+ D={wa:CFG.wa,products:DEF};}
+function save(){try{localStorage.setItem("sakura",JSON.stringify(D))}catch(e){toast("Storage full. Use image paths instead of uploads.")}}
+function render(){
+ const cats=["All",...new Set(D.products.map(p=>p.cat))];
+ $("#chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ $("#cats").innerHTML=cats.slice(1).map(c=>`<option value="${esc(c)}">`).join("");
+ const q=$("#q").value.toLowerCase(),s=$("#sort").value;
+ let L=D.products.filter(p=>(cat=="All"||p.cat==cat)&&(p.name+p.desc).toLowerCase().includes(q));
+ if(s)L=[...L].sort((a,b)=>s=="a"?a.price-b.price:b.price-a.price);else L=[...L].reverse();
+ $("#grid").innerHTML=L.length?L.map(p=>{const im=(EMO[p.cat]||"🎌")+(p.images||[]).slice(0,2).map(u=>`<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`).join("");
+ return `<article class="card"><div class="cin"><div class="im">${p.badge?`<span class="hanko">${esc(p.badge)}</span>`:""}${im}</div><div class="inf"><small>${esc(p.cat)}</small><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="pr">${num(p.price)}${p.old?`<s>${num(p.old)}</s>`:""}</div>
+ ${+p.stock?`<a class="btn" target="_blank" rel="noopener" href="${wl(`Hi! I want to buy: ${p.name} (${num(p.price)}). Product ID: ${p.id}.${p.cat=="Spare Parts"?" My vehicle model and year: ":""}`)}">Buy on WhatsApp</a>`:`<span class="btn off">Sold out</span>`}</div></div></article>`}).join(""):`<div class="empty" style="grid-column:1/-1">No products found. Try another search or category.</div>`;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(Math.random()*.25)+"s";e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll(".card").forEach(c=>{io.observe(c);const i=c.firstChild;
+  c.onmousemove=e=>{const r=c.getBoundingClientRect();i.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");i.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*8+"deg")};
+  c.onmouseleave=()=>{i.style.setProperty("--rx","0deg");i.style.setProperty("--ry","0deg")}});
+ const w=wl("Hi! I'd like to know more about your products.");$("#soc").innerHTML=Object.entries(CFG.social).map(([k,u])=>`<a href="${esc(u||w)}" target="_blank" rel="noopener" style="--c:${SC[k]}" aria-label="${k}">${k}</a>`).join("");$("#navwa").href=w;$("#fwa").href=w;}
+$("#chips").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;render()}};$("#q").oninput=render;$("#sort").onchange=render;
+/* hero + marquee + counters */
+$("#ttl").innerHTML=$("#ttl").textContent.split(" ").map((w,i)=>`<span style="animation-delay:${.3+i*.12}s">${w}</span>`).join(" ");
+$("#mq").innerHTML=("<span>Genuine Japanese products</span><span>🌸</span><span>Island-wide delivery</span><span>🌸</span><span>Order on WhatsApp</span><span>🌸</span>").repeat(8);
+$("#yr").textContent=new Date().getFullYear();
+document.querySelectorAll("[data-n]").forEach(el=>{new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();const n=+el.dataset.n;let v=0;const t=setInterval(()=>{v=Math.min(n,v+Math.ceil(n/40));el.textContent=v;if(v>=n)clearInterval(t)},35)})).observe(el)});
+/* sakura petals */
+(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=$("#petals"),x=c.getContext("2d");let W,H;const R=()=>{W=c.width=innerWidth;H=c.height=innerHeight};R();addEventListener("resize",R);
+const P=Array.from({length:26},()=>({x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*8,v:.5+Math.random(),r:Math.random()*6,w:Math.random()*2}));
+(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/60+p.w)*.8;p.r+=.02;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle="rgba(255,150,175,.75)";x.beginPath();x.ellipse(0,0,p.s,p.s/2,0,0,7);x.fill();x.restore()});requestAnimationFrame(f)})()})();
+/* admin */
+const openOv=id=>$("#"+id).classList.add("on");function closeOv(){document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"))}
+function tryAdmin(){openOv("login");setTimeout(()=>$("#pw").focus(),50)}
+$("#adm").onclick=e=>{e.preventDefault();tryAdmin()};if(location.hash=="#admin")tryAdmin();
+function login(e){e.preventDefault();if($("#pw").value!==CFG.pass){toast("Wrong password");return false}$("#pw").value="";closeOv();openAdmin();return false}
+function openAdmin(){$("#wa").value=D.wa;$("#wa").onchange=e=>{D.wa=e.target.value;save();render()};list();newP();openOv("admin")}
+function list(){$("#al").innerHTML=D.products.map(p=>`<li><b onclick="edit('${p.id}')">${esc(p.name)}</b><button title="Edit" onclick="edit('${p.id}')">✏️</button><button title="Delete" onclick="del('${p.id}')">🗑️</button></li>`).join("")||"<li>No products yet</li>"}
+function fill(p){ed=JSON.parse(JSON.stringify(p));f_name.value=p.name;f_price.value=p.price;f_old.value=p.old||"";f_cat.value=p.cat;f_badge.value=p.badge||"";f_stock.value=+p.stock?1:0;f_desc.value=p.desc||"";thumbs()}
+function newP(){fill({id:"p"+Date.now(),name:"",price:"",cat:"",stock:1,desc:"",images:[],_n:1})}
+function edit(id){fill(D.products.find(p=>p.id==id))}
+function thumbs(){$("#th").innerHTML=ed.images.map((u,i)=>`<div style="background-image:url('${esc(u)}')"><button type="button" onclick="ed.images.splice(${i},1);thumbs()" aria-label="Remove image">×</button></div>`).join("")||"<small>No images yet</small>"}
+function addUrl(){const u=f_url.value.trim();if(u){ed.images.push(u);f_url.value="";thumbs()}}
+function shrink(f){return new Promise(r=>{const m=new Image();m.onload=()=>{const s=Math.min(1,800/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*s;c.height=m.height*s;c.getContext("2d").drawImage(m,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.8))};m.src=URL.createObjectURL(f)})}
+async function up(i){for(const f of i.files)ed.images.push(await shrink(f));i.value="";thumbs();toast("Photos added. Save the product to keep them.")}
+function saveP(e){e.preventDefault();const p={id:ed.id,name:f_name.value.trim(),price:+f_price.value,old:+f_old.value||0,cat:f_cat.value.trim(),badge:f_badge.value.trim(),stock:+f_stock.value,desc:f_desc.value.trim(),images:ed.images};
+ const i=D.products.findIndex(x=>x.id==p.id);i<0?D.products.push(p):D.products[i]=p;save();list();render();toast("Saved: "+p.name);newP();return false}
+function del(id){if(!confirm("Delete this product?"))return;D.products=D.products.filter(p=>p.id!=id);save();list();render();toast("Deleted")}
+function exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="products.json";a.click()}
+function imp(i){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.products))throw 0;D=d;save();list();render();toast("Imported "+d.products.length+" products")}catch(e){toast("That file is not a valid products.json")}};r.readAsText(i.files[0]);i.value=""}
+function rst(){if(!confirm("Remove your local changes and reload the published products?"))return;localStorage.removeItem("sakura");location.reload()}
+addEventListener("keydown",e=>{if(e.key=="Escape")closeOv()});
+load().then(render);
+</script></body></html>
