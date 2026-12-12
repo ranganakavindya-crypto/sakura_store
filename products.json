@@ -3,20 +3,20 @@
   "products": [
     {
       "id": "SKU-0001",
-      "name": "Japanese Hyaluronic Acid Lotion",
-      "category": "Skin Care",
+      "name": "Japanese KitKat Flavors",
+      "category": "Foods & Beverages",
       "price": 4500,
       "oldPrice": 5200,
       "badge": "Bestseller",
       "inStock": true,
-      "description": "Lightweight hydrating lotion for daily use.",
+      "description": "Immerse yourself in our Japanese KitKat collection, where you'll find an array of unique and exclusive flavors only available in Japan. From the classic matcha green tea to the adventurous wasabi, each KitKat promises a delightful taste experience that captures the essence of Japanese innovation in confectionery.",
       "image": "images/chocalate.jpg",
       "featured": true
     },
     {
       "id": "SKU-0002",
-      "name": "Matcha Chocolate Box",
-      "category": "Chocolates",
+      "name": "Nescafe Excella Japan",
+      "category": "Foods & Beverages",
       "price": 1800,
       "badge": "New",
       "inStock": true,
