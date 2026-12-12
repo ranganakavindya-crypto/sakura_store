@@ -1303,7 +1303,7 @@
         let page = 1;
         const PAGE_SIZE = 20;
         const $ = selector => document.querySelector(selector);
-        const esc = value => String(value ? ? '').replace(/[&<>"']/g, ch => ({
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
             '&': '&amp;',
             '<': '&lt;',
             '>': '&gt;',
@@ -1342,24 +1342,24 @@
         }
 
         function validateProduct(p, index = 0) {
-            const name = String(p.name ? ? '').trim();
-            const category = String(p.category ? ? '').trim();
+            const name = String(p.name ?? '').trim();
+            const category = String(p.category ?? '').trim();
             const price = Number(p.price);
             if (!name) throw new Error(`Product row ${index + 1}: product name is missing.`);
             if (!CATEGORIES.includes(category)) throw new Error(`Product "${name}": unknown category "${category}". Use one of the store categories.`);
             if (!Number.isFinite(price) || price < 0) throw new Error(`Product "${name}": price must be a valid number (zero or higher).`);
-            const stockRaw = String(p.inStock ? ? p.stock ? ? 'true').toLowerCase();
+            const stockRaw = String(p.inStock ?? p.stock ?? 'true').toLowerCase();
             const inStock = !(['false', '0', 'no', 'out of stock', 'sold out'].includes(stockRaw));
             return {
                 id: String(p.id || `SKU-${Date.now()}-${index}`),
                 name,
                 category,
                 price,
-                oldPrice: Number(p.oldPrice ? ? p.old_price) > 0 ? Number(p.oldPrice ? ? p.old_price) : null,
+                oldPrice: Number(p.oldPrice ?? p.old_price) > 0 ? Number(p.oldPrice ?? p.old_price) : null,
                 badge: String(p.badge || '').trim(),
                 inStock,
-                description: String(p.description ? ? p.desc ? ? '').trim(),
-                image: String(p.image ? ? p.imageUrl ? ? p.images ? ? '').trim(),
+                description: String(p.description ?? p.desc ?? '').trim(),
+                image: String(p.image ?? p.imageUrl ?? p.images ?? '').trim(),
                 featured: p.featured === true || String(p.featured).toLowerCase() === 'true'
             };
         }
