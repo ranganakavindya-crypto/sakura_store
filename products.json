@@ -1,4 +1,66 @@
 {
-    "whatsapp": "94776265638",
-    "products": []
+  "whatsapp": "",
+  "products": [
+    {
+      "id": "SKU-0001",
+      "name": "Japanese Hyaluronic Acid Lotion",
+      "category": "Skin Care",
+      "price": 4500,
+      "oldPrice": 5200,
+      "badge": "Bestseller",
+      "inStock": true,
+      "description": "Lightweight hydrating lotion for daily use.",
+      "image": "",
+      "featured": true
+    },
+    {
+      "id": "SKU-0002",
+      "name": "Matcha Chocolate Box",
+      "category": "Chocolates",
+      "price": 1800,
+      "badge": "New",
+      "inStock": true,
+      "description": "Smooth matcha-flavoured chocolates, perfect for gifting.",
+      "image": "",
+      "featured": true
+    },
+    {
+      "id": "SKU-0003",
+      "name": "Camellia Hair Oil",
+      "category": "Hair Care",
+      "price": 3200,
+      "inStock": true,
+      "description": "Nourishing hair oil for shine and softness.",
+      "image": ""
+    },
+    {
+      "id": "SKU-0004",
+      "name": "Sakura Gift Set",
+      "category": "Gifts",
+      "price": 6900,
+      "oldPrice": 7800,
+      "badge": "Sale",
+      "inStock": true,
+      "description": "A curated gift set with a cherry blossom theme.",
+      "image": ""
+    },
+    {
+      "id": "SKU-0005",
+      "name": "Japanese Green Tea (50 bags)",
+      "category": "Foods & Beverages",
+      "price": 2100,
+      "inStock": true,
+      "description": "Fresh, mild sencha tea bags.",
+      "image": ""
+    },
+    {
+      "id": "SKU-0006",
+      "name": "Gel Pen Set (12 colours)",
+      "category": "Books & Stationery",
+      "price": 1500,
+      "inStock": false,
+      "description": "Smooth-writing gel pens in assorted colours.",
+      "image": ""
+    }
+  ]
 }
