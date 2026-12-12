@@ -36,23 +36,23 @@
     },
     {
       "id": "SKU-0004",
-      "name": "Sakura Gift Set",
-      "category": "Gifts",
+      "name": "Kit Kat Matcha 10 Mini Bars",
+      "category": "Foods & Beverages",
       "price": 6900,
       "oldPrice": 7800,
       "badge": "Sale",
       "inStock": true,
-      "description": "A curated gift set with a cherry blossom theme.",
-      "image": ""
+      "description": "10 Kit Kat Snack Size Candy Bars per Bag",
+      "image": "images/kitkat.jpg"
     },
     {
       "id": "SKU-0005",
-      "name": "Japanese Green Tea (50 bags)",
-      "category": "Foods & Beverages",
+      "name": "Shiseido Fino Premium Touch Hair Mask",
+      "category": "Hair Care",
       "price": 2100,
       "inStock": true,
-      "description": "Fresh, mild sencha tea bags.",
-      "image": ""
+      "description": "Shiseido Fino Premium Touch is a Japanese hair treatment mask featuring royal jelly, PCA, and lipidure that helps your damaged hair to regain its energy, strength, smoothness, and elasticity.",
+      "image": "images/hairmask.jpg"
     },
     {
       "id": "SKU-0006",
