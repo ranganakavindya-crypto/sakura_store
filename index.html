@@ -319,9 +319,9 @@ async function load(){
 }
 const persist=()=>{try{localStorage.setItem('sakura_draft',JSON.stringify(data))}catch(e){alert('Could not save the draft in this browser. Export products.json to keep a backup.')}};
 function syncWA(){
-  const hello=wa('Hello Sakura Store! I would like to know more about your products.');
+  const hello=wa('🌸 *Hello Sakura Store!* 🌸\n\nI visited your website and would like to know more about your products.\n\nThank you! 🙏');
   ['headwa','floatwa','footwa'].forEach(id=>{const el=$('#'+id);el.href=hello||'#';el.classList.toggle('hidden',!hello)});
-  const rq=wa('Hello Sakura Store! I would like to request a product from Japan.');$('#requestwa').href=rq||'#';$('#requestwa').classList.toggle('hidden',!rq);
+  const rq=wa('🌸 *PRODUCT REQUEST – SAKURA STORE* 🌸\n━━━━━━━━━━━━━━━\n\n🔎 *Product I am looking for:* \n🔢 *Quantity:* \n💰 *Budget (optional):* \n🔗 *Reference link / photo:* \n\n📍 *My details*\n👤 Name: \n📞 Phone: \n\n✅ Please check availability and let me know the price.\nThank you! 🙏');$('#requestwa').href=rq||'#';$('#requestwa').classList.toggle('hidden',!rq);
 }
 function renderCats(){
   $('#catgrid').innerHTML=CATS.map(([c,e])=>`<button class="cat ${cat===c?'active':''}" data-cat="${esc(c)}" data-from="grid"><span class="emoji">${e}</span><span>${esc(c)}</span></button>`).join('');
@@ -353,7 +353,32 @@ function renderProducts(){
   $('#pages').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button data-page="${i+1}" class="${page===i+1?'active':''}" aria-label="Page ${i+1}">${i+1}</button>`).join(''):'';
 }
 const render=()=>{renderCats();renderProducts();syncWA()};
-const orderMsg=(p,q)=>`Hello Sakura Store! I would like to order: ${p.name} (ID: ${p.id}), quantity ${q}. Listed price: ${money(p.price)}. Please confirm availability and delivery.`;
+const absImg=v=>{const u=safeImg(v);if(!u)return'';try{return new URL(u,location.href).href}catch(e){return''}};
+const orderMsg=(p,q)=>{
+  const img=absImg(p.image);
+  return [
+    '🌸 *NEW ORDER – SAKURA STORE* 🌸',
+    '━━━━━━━━━━━━━━━',
+    '',
+    '🛍️ *Product:* '+p.name,
+    '🔖 *Product ID:* '+p.id,
+    '📂 *Category:* '+p.category,
+    '🔢 *Quantity:* '+q,
+    '💰 *Price (each):* '+money(p.price),
+    '🧾 *Total:* '+money(p.price*q),
+    img?'🖼️ *Photo:* '+img:'',
+    '',
+    '━━━━━━━━━━━━━━━',
+    '📍 *My delivery details*',
+    '👤 Name: ',
+    '📞 Phone: ',
+    '🏠 Address: ',
+    '🏙️ City: ',
+    '',
+    '✅ Please confirm availability and delivery charges.',
+    'Thank you! 🙏'
+  ].filter((l,i,a)=>!(l===''&&a[i-1]==='')).join('\n');
+};
 const find=id=>data.products.find(p=>String(p.id)===String(id));
 function orderProduct(id,q=1){
   const p=find(id);if(!p||p.inStock===false)return;
@@ -461,7 +486,7 @@ load().then(render);
   ];
   const log=$('#chatlog'),chips=$('#chips'),box=$('#chat');
   const add=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d[who==='bot'?'innerHTML':'textContent']=t;log.appendChild(d);log.scrollTop=log.scrollHeight};
-  const waLine=()=>{const u=wa('Hello Sakura Store! I have a question.');return u?` <a href="${u}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:''};
+  const waLine=()=>{const u=wa('🌸 *Hello Sakura Store!* 🌸\n\n❓ *My question:* \n\nThank you! 🙏');return u?` <a href="${u}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:''};
   function answer(q){
     q=q.toLowerCase();
     if(/^(hi|hello|hey|hola)\b/.test(q))return 'Hello! 🌸 How can I help you today?';
