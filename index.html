@@ -106,6 +106,18 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;
 .detail{grid-template-columns:1fr}.adminform{grid-template-columns:1fr}.adminform .wide{grid-column:auto}.modalbox{padding:22px 16px}}
 @media(max-width:380px){.catgrid{grid-template-columns:repeat(2,1fr)}.price{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before{scroll-behavior:auto!important;transition:none!important}}
+
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.chatfab{position:fixed;right:22px;bottom:92px;z-index:30;background:var(--red);color:#fff;border:0;width:58px;height:58px;border-radius:50%;font-size:24px;box-shadow:0 8px 24px #0003;transition:.2s}.chatfab:hover{transform:scale(1.08)}
+.chat{position:fixed;right:22px;bottom:162px;z-index:40;width:min(350px,calc(100vw - 32px));height:min(480px,calc(100vh - 190px));background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 60px #0003;display:none;flex-direction:column}.chat.open{display:flex}
+.chathead{background:#25271f;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font:600 16px var(--serif)}.chathead small{display:block;font:11px var(--sans);color:#c8c5bc}
+.chathead button{background:none;border:0;color:#fff;font-size:20px}
+.chatlog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.msg{max-width:85%;padding:9px 12px;line-height:1.45}.msg.bot{background:#eee8df;align-self:flex-start}.msg.me{background:var(--green);color:#fff;align-self:flex-end}
+.msg a{color:var(--red);font-weight:700;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.chips button{border:1px solid var(--line);background:#fff;padding:6px 10px;font-size:11px;border-radius:20px}.chips button:hover{border-color:var(--red);color:var(--red)}
+.chatform{display:flex;border-top:1px solid var(--line)}.chatform input{flex:1;border:0;padding:13px;outline:none;min-width:0}.chatform button{border:0;background:var(--ink);color:#fff;padding:0 16px;font-weight:700}
+@media(max-width:720px){.chatfab{right:16px;bottom:86px}.chat{right:16px;bottom:154px}}
 </style>
 </head>
 <body>
@@ -165,6 +177,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;
 <h3 style="font:700 18px var(--serif);margin:24px 0 8px">Products in catalogue</h3><div class="adminlist" id="adminlist"></div>
 </div></div>
 
+<canvas id="petals" aria-hidden="true"></canvas>
+<button class="chatfab" id="chatfab" aria-label="Chat with our assistant">💬</button>
+<div class="chat" id="chat" role="dialog" aria-label="Sakura assistant"><div class="chathead"><div>Sakura Assistant<small>Ask about products, delivery &amp; ordering</small></div><button id="chatclose" aria-label="Close">×</button></div>
+<div class="chatlog" id="chatlog" aria-live="polite"></div><div class="chips" id="chips"></div>
+<form class="chatform" id="chatform"><input id="chatinput" placeholder="Type your question…" autocomplete="off" aria-label="Your message"><button>Send</button></form></div>
 <script>
 const WA_DEFAULT=''; // optional: put the store number here, e.g. '947XXXXXXXX'. Otherwise set it in products.json.
 const CATS=[['Accessories','👜'],['Beauty & Personal Care','🪞'],['Body Wash & Shower Gel','🧴'],['Books & Stationery','📚'],['Chocolates','🍫'],['Christmas','🎄'],['Clothing & Shoes','👘'],['Electronics','🎧'],['Foods & Beverages','🍵'],['Gifts','🎁'],['Grocery','🛍️'],['Hair Care','🪮'],['Home, Kitchen & Garden','🏡'],['Jackets','🧥'],['Jewelry & Luxury Goods','💍'],['Laptops','💻'],['Markers','🖊️'],["Men's Shoes",'👟'],['Oral Care','🪥'],['Perfume & Fragrance','🌸'],['Skin Care','✨'],['Supplements','💊'],['Toys & Games','🧸']];
@@ -311,6 +328,51 @@ addEventListener('hashchange',()=>{if(location.hash==='#admin')location.reload()
 $('#year').textContent=new Date().getFullYear();
 if(ADMIN)$('#adminopen').classList.remove('hidden');
 load().then(render);
+
+/* ---- Falling sakura petals ---- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('#petals'),x=c.getContext('2d');let W,H,ps=[];
+  const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+  const mk=top=>({x:Math.random()*W,y:top?-20:Math.random()*H,r:6+Math.random()*7,vy:.5+Math.random()*.9,vx:-.3+Math.random()*.6,a:Math.random()*6.28,va:(Math.random()-.5)*.03,sw:Math.random()*6.28,o:.45+Math.random()*.4,h:335+Math.random()*15});
+  const N=innerWidth<720?14:28;for(let i=0;i<N;i++)ps.push(mk(false));
+  function petal(p){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=p.o;x.fillStyle=`hsl(${p.h},80%,86%)`;
+    x.beginPath();x.moveTo(0,-p.r);x.bezierCurveTo(p.r,-p.r*.6,p.r*.8,p.r*.8,0,p.r);x.bezierCurveTo(-p.r*.8,p.r*.8,-p.r,-p.r*.6,0,-p.r*.5);x.fill();x.restore()}
+  let run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+  function loop(){if(!run)return;x.clearRect(0,0,W,H);
+    ps.forEach((p,i)=>{p.sw+=.02;p.x+=p.vx+Math.sin(p.sw)*.6;p.y+=p.vy;p.a+=p.va;if(p.y>H+20||p.x<-30||p.x>W+30)ps[i]=mk(true);petal(p)});
+    requestAnimationFrame(loop)}
+  loop();
+})();
+/* ---- Built-in FAQ assistant (free, no signup) ---- */
+(function(){
+  // Edit these answers to match the client's real policies.
+  const FAQ=[
+   {k:['deliver','shipping','ship','courier','how long','days'],a:'We deliver across Sri Lanka. Delivery charges and timing depend on your location, so please message us on WhatsApp to confirm.'},
+   {k:['pay','payment','cash','card','bank','cod'],a:'Please message us on WhatsApp to confirm the available payment options for your order.'},
+   {k:['order','buy','purchase','how to'],a:'Ordering is easy: choose a product, tap <b>Order on WhatsApp</b>, and send the pre-filled message. We will confirm availability and delivery with you.'},
+   {k:['categor','type','sell','what do you have','collection'],a:'We have beauty, skin care, hair care, chocolates, foods, gifts, stationery and more. Browse the <a href="#categories">categories</a> section.'},
+   {k:['original','authentic','genuine','real'],a:'Please message us on WhatsApp and we will gladly share details about any product you are interested in.'},
+   {k:['contact','whatsapp','phone','number','talk','human','agent'],a:'You can reach us directly on WhatsApp for the quickest reply.'}
+  ];
+  const log=$('#chatlog'),chips=$('#chips'),box=$('#chat');
+  const add=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d[who==='bot'?'innerHTML':'textContent']=t;log.appendChild(d);log.scrollTop=log.scrollHeight};
+  const waLine=()=>{const u=wa('Hello Sakura Store! I have a question.');return u?` <a href="${u}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:''};
+  function answer(q){
+    q=q.toLowerCase();
+    if(/^(hi|hello|hey|hola)\b/.test(q))return 'Hello! 🌸 How can I help you today?';
+    const f=FAQ.find(f=>f.k.some(k=>q.includes(k)));if(f)return f.a+(f.k.includes('contact')||f.k.includes('order')?waLine():'');
+    const words=q.split(/\W+/).filter(w=>w.length>2),hits=data.products.filter(p=>words.some(w=>`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(w))).slice(0,3);
+    if(hits.length)return 'Here is what I found:<br>'+hits.map(p=>`• <b>${esc(p.name)}</b> – ${money(p.price)}${p.inStock===false?' (sold out)':''}`).join('<br>')+'<br>Use the search box or categories to see them all.';
+    return "I'm not sure about that one."+(waLine()?' Our team can help directly:'+waLine():' Please contact the store directly.');
+  }
+  function send(t){t=t.trim();if(!t)return;add(t,'me');setTimeout(()=>add(answer(t),'bot'),350)}
+  ['Delivery','How to order','Categories','Talk to a person'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t==='Talk to a person'?'contact':t);chips.appendChild(b)});
+  add('Hi! 🌸 I\'m the Sakura assistant. Ask me about products, delivery or ordering.','bot');
+  $('#chatfab').onclick=()=>box.classList.toggle('open');
+  $('#chatclose').onclick=()=>box.classList.remove('open');
+  $('#chatform').onsubmit=e=>{e.preventDefault();send($('#chatinput').value);$('#chatinput').value=''};
+})();
 </script>
 </body>
 </html>
