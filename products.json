@@ -56,11 +56,11 @@
     },
     {
       "id": "SKU-0006",
-      "name": "Gel Pen Set (12 colours)",
-      "category": "Books & Stationery",
+      "name": "Nescafe Gold Blend Cafe Latte",
+      "category": "Foods & Beverages",
       "price": 1500,
       "inStock": false,
-      "description": "Smooth-writing gel pens in assorted colours.",
+      "description": "Nescafé Gold Blend Café Latte is a ready‑to‑drink coffee experience that combines premium instant coffee with milk",
       "image": ""
     }
   ]
