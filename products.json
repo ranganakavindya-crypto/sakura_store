@@ -31,7 +31,8 @@
       "price": 3200,
       "inStock": true,
       "description": "Nescafe Excella Fuwa Cafe Latte Instant Coffee, where indulgence meets convenience in every sip. Unveil the secret to irresistible latte goodness with our all-new Excella Fuwa Latte, crafted with care using Nestle's exclusive Silky Crema Recipe - a testament to our dedication to bringing you the finest coffee experience.",
-      "image": "images/nescafe_fuwa.jpg"
+      "image": "images/nescafe_fuwa.jpg",
+      "featured": true
     },
     {
       "id": "SKU-0004",
