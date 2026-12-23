@@ -76,9 +76,20 @@ function card(p) {
     (out || p.badge) && h('span', { class: 'tag' }, out ? 'Sold out' : p.badge), heartBtn(p),
     h('div', { class: 'pinfo' }, h('div', { class: 'pcat' }, p.category), h('h3', null, h('button', { onclick: () => openDetail(p.id) }, p.name)), priceEl(p),
       h('div', { class: 'pactions' },
-        out ? h('button', { class: 'btn light', onclick: () => openWa(requestMsg(p.name + ' (sold out on the website)')) }, 'Ask when back') : h('button', { class: 'btn', onclick: () => addToCart(p.id, 1, pic) }, 'Add to cart'),
+        out ? h('button', { class: 'btn light', onclick: () => openWa(requestMsg(p.name + ' (sold out on the website)')) }, 'Ask when back') : cardBuy(p, pic),
         h('button', { class: 'btn green sq', 'aria-label': 'Ask about ' + p.name + ' on WhatsApp', onclick: () => openWa(`\u273F *Hello Sakura Store!* \u273F\n\nI have a question about:\n\u25C6 *${p.name}* (${p.id})\n\u25C6 ${money(p.price)}\n\n`) }, icon('wa')))));
 }
+/* "Add to cart" turns into  - 1 +  once the product is in the cart */
+function cardBuy(p, pic) {
+  const box = h('div', { class: 'cardbuy' }); box.dataset.buy = p.id;
+  box.paint = () => {
+    const q = cart.find(x => x.id === p.id)?.q || 0; if (box.q === q) return; box.q = q;
+    fill(box, q ? h('div', { class: 'qty' }, h('button', { 'aria-label': 'One less ' + p.name, onclick: () => setQty(p.id, q - 1) }, '−'), h('output', null, q), h('button', { 'aria-label': 'One more ' + p.name, onclick: () => setQty(p.id, q + 1) }, '+'))
+      : h('button', { class: 'btn', onclick: () => addToCart(p.id, 1, pic) }, 'Add to cart'));
+  };
+  box.paint(); return box;
+}
+function setQty(id, v) { cart = v < 1 ? cart.filter(x => x.id !== id) : cart.map(x => x.id === id ? { id, q: clamp(v) } : x); saveCart(); }
 function openWa(msg) { const u = wa(msg); if (u) window.open(u, '_blank', 'noopener,noreferrer'); else toast('WhatsApp is not available right now.'); }
 
 function matches(p, q) { const t = `${p.name} ${p.description} ${p.category} ${p.id} ${p.badge || ''}`.toLowerCase(); return q.split(/\s+/).every(w => t.includes(w)); }
@@ -110,10 +121,12 @@ function renderCats() {
   const have = [...CATS.map(c => c[0]).filter(c => n[c]), ...Object.keys(n).filter(c => !CATS.some(x => x[0] === c))];
   const pick = c => { cat = c; savedOnly = false; refilter(); };
   fill($('#catlist'), ['All', ...have].map(c => h('button', { 'aria-pressed': String(!savedOnly && cat === c), onclick: () => pick(c) }, c, h('small', null, c === 'All' ? data.products.length : n[c]))));
+  document.querySelectorAll('#catgrid .cat').forEach(b => b.classList.toggle('on', !savedOnly && cat === b.dataset.cat));
   if ($('#catgrid').childElementCount) return;
-  fill($('#catgrid'), have.map(c => {
+  queueMicrotask(() => $('.allcat').classList.toggle('on', cat === 'All' && !savedOnly));
+  fill($('#catgrid'), h('button', { class: 'cat allcat', 'data-cat': 'All', onclick: () => { pick('All'); goShop(); } }, h('span', { class: 'bigemoji' }, '🌸'), h('b', null, 'All')), have.map(c => {
     const p = data.products.find(x => x.category === c && x.image);
-    return h('button', { class: 'cat reveal', onclick: () => { pick(c); goShop(); } }, h('span', { class: 'bigemoji' }, emojiFor(c)), p && h('img', { src: src(p.image), alt: '', loading: 'lazy', onerror: e => e.target.remove() }), h('b', null, c), h('small', null, n[c] === 1 ? '1 product' : `${n[c]} products`));
+    return h('button', { class: 'cat reveal', 'data-cat': c, onclick: () => { pick(cat === c && !savedOnly && innerWidth < 721 ? 'All' : c); goShop(); } }, h('span', { class: 'bigemoji' }, emojiFor(c)), p && h('img', { src: src(p.image), alt: '', loading: 'lazy', onerror: e => e.target.remove() }), h('b', null, c), h('small', null, n[c] === 1 ? '1 product' : `${n[c]} products`));
   }));
   const none = CATS.filter(c => !n[c[0]]);
   $('#askrow').hidden = !none.length || !wa('x');
@@ -124,24 +137,23 @@ function renderCats() {
 function openDetail(id) {
   const p = find(id); if (!p) return;
   const all = photos(p); let q = 1;
-  const pic = h('div', { class: 'pimg' }), out = h('output', null, '1');
-  const show = i => { pic.replaceChildren(); photoInto(pic, { ...p, image: all[i], gallery: [] }); thumbs?.childNodes.forEach((t, k) => t.setAttribute('aria-current', String(k === i))); };
-  const thumbs = all.length > 1 ? h('div', { class: 'thumbs' }, all.map((v, i) => h('button', { 'aria-label': `Photo ${i + 1}`, onclick: () => show(i) }, h('img', { src: src(v), alt: '' })))) : null;
-  show(0);
+  const pic = h('div', { class: 'track' }, (all.length ? all : ['']).map(v => photoInto(h('div', { class: 'pimg' }), { ...p, image: v, gallery: [] }))), out = h('output', null, '1');
+  const show = i => { thumbs?.childNodes.forEach((t, k) => t.setAttribute('aria-current', String(k === i))); };
+  const thumbs = all.length > 1 ? h('div', { class: 'thumbs' }, all.map((v, i) => h('button', { 'aria-label': `Photo ${i + 1}`, onclick: () => pic.scrollTo({ left: i * pic.clientWidth, behavior: reduced ? 'auto' : 'smooth' }) }, h('img', { src: src(v), alt: '' })))) : null;
+  show(0); pic.addEventListener('scroll', () => show(Math.round(pic.scrollLeft / Math.max(1, pic.clientWidth))), { passive: true });
   const set = d => { q = clamp(q + d); out.textContent = q; };
   const like = data.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 6);
   const d = $('#detail');
-  fill(d, closeBtn(d), h('div', { class: 'detail' }, h('div', null, pic, thumbs), h('div', null,
+  fill(d, h('div', { class: 'grab' }), closeBtn(d), h('div', { class: 'detail' }, h('div', null, pic, thumbs), h('div', null,
     h('div', { class: 'pcat' }, p.category + (p.badge ? ' · ' + p.badge : '')), h('h2', null, p.name), priceEl(p),
     h('div', { class: 'dacts' }, p.inStock ? [h('div', { class: 'qty' }, h('button', { 'aria-label': 'Less', onclick: () => set(-1) }, '−'), out, h('button', { 'aria-label': 'More', onclick: () => set(1) }, '+')),
       h('button', { class: 'btn', onclick: () => addToCart(p.id, q, pic) }, 'Add to cart'),
-      h('button', { class: 'btn green', onclick: () => { addToCart(p.id, q, null, true); d.close(); openCart('form'); } }, icon('wa'), 'Order now')] : h('button', { class: 'btn green', onclick: () => openWa(requestMsg(p.name + ' (sold out on the website)')) }, icon('wa'), 'Sold out. Ask when it is back')),
+      h('button', { class: 'btn green', onclick: () => { addToCart(p.id, q, null, true); d.close(); openCart('form'); } }, icon('wa'), h('span', null, 'Order', h('i', { class: 'long' }, ' now')))] : h('button', { class: 'btn green', onclick: () => openWa(requestMsg(p.name + ' (sold out on the website)')) }, icon('wa'), 'Sold out. Ask when it is back')),
     h('p', { class: 'desc' }, p.description || 'Message us for more details about this product.'),
     h('div', { class: 'linkrow' }, h('button', { class: 'link', onclick: () => share(p) }, icon('share'), 'Share')))),
     like.length > 0 && [h('h3', { class: 'subhead' }, 'You may also like'), h('div', { class: 'strip' }, like.map(mini))]);
-  d.scrollTop = 0; if (!d.open) d.showModal();
+  openSheet(d, '#p=' + encodeURIComponent(id)); d.scrollTop = 0;
   recent = [id, ...recent.filter(x => x !== id)].slice(0, 10); store.set('recent', recent); renderRecent();
-  history.replaceState(null, '', '#p=' + encodeURIComponent(id));
 }
 const mini = p => h('button', { class: 'mini', onclick: () => openDetail(p.id) }, photoInto(h('div', { class: 'pimg' }), p), p.name, h('b', null, money(p.price)));
 function renderRecent() { const l = recent.map(find).filter(Boolean); $('#recentbox').hidden = l.length < 2; fill($('#recent'), l.map(mini)); }
@@ -150,7 +162,22 @@ async function share(p) {
   if (navigator.share) { try { await navigator.share({ title: p.name, text: `${p.name} – ${money(p.price)}`, url }); } catch {} return; }
   try { await navigator.clipboard.writeText(url); toast('Product link copied.'); } catch { toast(url); }
 }
-$('#detail').addEventListener('close', () => { if (location.hash.startsWith('#p=')) history.replaceState(null, '', location.pathname + location.search); });
+/* The phone's Back button closes an open window instead of leaving the shop */
+const clean = () => location.pathname + location.search;
+function openSheet(d, hash = '') {
+  if (history.state?.sheet) history.replaceState({ sheet: 1 }, '', clean() + hash);
+  else { history.scrollRestoration = 'manual'; if (location.hash.startsWith('#p=')) history.replaceState(null, '', clean()); history.pushState({ sheet: 1 }, '', clean() + hash); }
+  if (!d.open) d.showModal();
+}
+addEventListener('popstate', () => { if (!history.state?.sheet) document.querySelectorAll('dialog[open]').forEach(d => d.close()); });
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('close', () => { d.style.transform = ''; if (history.state?.sheet && !$('dialog[open]')) history.back(); });
+  /* pull the top edge down to close */
+  let y0 = null, dy = 0;
+  d.addEventListener('pointerdown', e => { if (innerWidth < 721 && e.target.closest('.grab,.dhead') && !e.target.closest('button')) { y0 = e.clientY; dy = 0; d.setPointerCapture(e.pointerId); } });
+  d.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); d.style.transform = `translateY(${dy}px)`; });
+  for (const n of ['pointerup', 'pointercancel']) d.addEventListener(n, () => { if (y0 === null) return; y0 = null; if (dy > 110) d.close(); else d.style.transform = ''; });
+});
 const closeBtn = d => h('button', { class: 'x', 'aria-label': 'Close', onclick: () => d.close() }, icon('x'));
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) { const r = d.getBoundingClientRect(); if (e.target !== d || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }));
 
@@ -160,9 +187,11 @@ const saveCart = () => { store.set('cart', cart); counts(); };
 function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 function counts() {
   const c = cart.reduce((t, x) => t + x.q, 0), s = saved.filter(find).length;
-  $('#cartcount').textContent = c; $('#cartcount').hidden = !c; $('#savedcount').textContent = s; $('#savedcount').hidden = !s;
+  for (const [n, els] of [[c, ['#cartcount', '#tabcart .count']], [s, ['#savedcount', '#tabsaved .count']]]) els.forEach(e => { $(e).textContent = n; $(e).hidden = !n; });
+  document.querySelectorAll('.cardbuy').forEach(b => b.paint());
   $('#cartbtn').setAttribute('aria-label', `Open cart, ${c} items`);
 }
+const cartIcon = () => $('#cartbtn').offsetWidth ? $('#cartbtn') : $('#tabcart span');
 function addToCart(id, q, from, quiet) {
   const p = find(id); if (!p || !p.inStock) return;
   const x = cart.find(c => c.id === id);
@@ -171,14 +200,14 @@ function addToCart(id, q, from, quiet) {
   saveCart(); if (quiet) return;
   const img = from?.querySelector('img');
   if (img && !reduced) {
-    const a = img.getBoundingClientRect(), b = $('#cartbtn').getBoundingClientRect(), f = h('img', { class: 'fly', src: img.src, alt: '' });
+    const a = img.getBoundingClientRect(), b = cartIcon().getBoundingClientRect(), f = h('img', { class: 'fly', src: img.src, alt: '' });
     Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
     (from.closest('dialog') || document.body).append(f);
-    f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(b.left - a.left) * .5}px,${(b.top - a.top) * .8 - 40}px) scale(.45)`, opacity: .95, offset: .6 }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top + b.height / 2 - a.top - a.height / 2}px) scale(.06)`, opacity: .4 }], { duration: 750, easing: 'cubic-bezier(.4,0,.3,1)' }).onfinish = () => { f.remove(); bump($('#cartbtn')); };
-  } else bump($('#cartbtn'));
+    f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(b.left - a.left) * .5}px,${(b.top - a.top) * .8 - 40}px) scale(.45)`, opacity: .95, offset: .6 }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top + b.height / 2 - a.top - a.height / 2}px) scale(.06)`, opacity: .4 }], { duration: 750, easing: 'cubic-bezier(.4,0,.3,1)' }).onfinish = () => { f.remove(); bump(cartIcon()); };
+  } else bump(cartIcon());
   toast('Added to your cart.', 'View cart', () => { $('#detail').close(); openCart(); });
 }
-function openCart(view = 'list') { drawCart(view); const d = $('#cart'); if (!d.open) d.showModal(); }
+function openCart(view = 'list') { drawCart(view); openSheet($('#cart')); }
 function drawCart(view, extra) {
   const d = $('#cart'), l = lines();
   const head = t => h('div', { class: 'dhead' }, h('h2', null, t), closeBtn(d));
@@ -205,7 +234,7 @@ function drawCart(view, extra) {
       h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'keep', checked: !!s.name }), 'Remember my details on this device'), err);
     return fill(d, head('Delivery details'), h('div', { class: 'dbody' }, h('button', { class: 'link', onclick: () => drawCart('list') }, '← Back to cart'), form), h('div', { class: 'dfoot' }, total, h('p', { class: 'fine' }, 'Delivery is added when we confirm. No payment is taken here.'), h('button', { class: 'btn green', type: 'submit', form: 'orderform' }, icon('wa'), 'Send order on WhatsApp')));
   }
-  const set = (id, v) => { cart = v < 1 ? cart.filter(x => x.id !== id) : cart.map(x => x.id === id ? { id, q: clamp(v) } : x); saveCart(); const y = $('.dbody', d).scrollTop; drawCart('list'); $('.dbody', d).scrollTop = y; };
+  const set = (id, v) => { setQty(id, v); const y = $('.dbody', d).scrollTop; drawCart('list'); $('.dbody', d).scrollTop = y; };
   fill(d, head('Your cart'), h('div', { class: 'dbody' }, l.map(({ p, q }) => h('div', { class: 'line' }, photoInto(h('div', { class: 'pimg' }), p), h('div', null, h('b', null, p.name), h('div', { class: 'qty' }, h('button', { 'aria-label': 'Less', onclick: () => set(p.id, q - 1) }, '−'), h('output', null, q), h('button', { 'aria-label': 'More', onclick: () => set(p.id, q + 1) }, '+'))),
     h('div', { class: 'right' }, money(p.price * q), h('button', { class: 'link', 'aria-label': 'Remove ' + p.name, onclick: () => set(p.id, 0) }, icon('trash')))))),
     h('div', { class: 'dfoot' }, total, h('p', { class: 'fine' }, 'Delivery is added when we confirm.'), h('button', { class: 'btn green', onclick: () => drawCart('form') }, 'Continue')));
@@ -220,7 +249,7 @@ function drawFind() {
 
 /* ---------- buttons ---------- */
 const acts = {
-  search() { $('#finder').showModal(); $('#find').value = ''; drawFind(); $('#find').focus(); },
+  search() { openSheet($('#finder')); $('#find').value = ''; drawFind(); $('#find').focus(); },
   cart() { openCart(); },
   saved() { savedOnly = true; cat = 'All'; refilter(); goShop(); },
   theme() {
@@ -286,7 +315,7 @@ addEventListener('storage', e => { if (e.key === 'sakura_cart') { const c = stor
 /* ---------- texts that come from the settings ---------- */
 function applySettings() {
   const s = data.settings, L = { target: '_blank', rel: 'noopener noreferrer' }, setA = (el, u) => { el.hidden = !u; if (u) el.href = u; };
-  setA($('#floatwa'), wa(helloMsg)); setA($('#requestwa'), wa(requestMsg('')));
+  setA($('#floatwa'), wa(helloMsg)); setA($('#tabwa'), wa(helloMsg)); setA($('#requestwa'), wa(requestMsg('')));
   fill($('#footlinks'), wa('x') && h('a', { ...L, href: wa(helloMsg) }, 'WhatsApp'), s.instagram && h('a', { ...L, href: s.instagram }, 'Instagram'), s.facebook && h('a', { ...L, href: s.facebook }, 'Facebook'), s.tiktok && h('a', { ...L, href: s.tiktok }, 'TikTok'));
   fill($('#faq'), [['Do you deliver to my area?', s.delivery], ['How can I pay?', s.payment], ['Are the products genuine?', s.authenticity]].filter(x => x[1]).map(([q, a]) => h('details', null, h('summary', null, q), h('p', null, a))));
   const a = s.announcements, box = $('#announce'); box.hidden = !a.length;
@@ -329,7 +358,7 @@ if (!reduced) (function () {
   const draw = (p, o) => { x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, .55 + .45 * Math.cos(p.sw)); x.globalAlpha = o; x.fillStyle = `hsl(${p.h},80%,84%)`; x.beginPath(); x.moveTo(0, -p.r); x.bezierCurveTo(p.r, -p.r * .6, p.r * .8, p.r * .8, 0, p.r); x.bezierCurveTo(-p.r * .8, p.r * .8, -p.r, -p.r * .6, 0, -p.r * .5); x.fill(); x.restore(); };
   function loop() {
     x.clearRect(0, 0, W, H); gust *= .94;
-    const calm = scrollY > H * .9 ? .45 : 1; /* fewer petals over the products, so they stay easy to read */
+    const calm = scrollY > H * .6 ? (W < 721 ? .25 : .45) : 1; /* fewer petals over the products, so they stay easy to read */
     ps.forEach((p, i) => { p.sw += .02; p.x += p.vx + Math.sin(p.sw) * .6; p.y += p.vy - gust; p.a += p.va; if (p.y > H + 20 || p.x < -30 || p.x > W + 30) ps[i] = mk(true); else if (p.y < -40) p.y = H + 10; if (i < N * calm) draw(p, p.o * calm); });
     extra = extra.filter(p => p.life > 0); extra.forEach(p => { p.life -= .014; p.vy += .06; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.va * 5; p.sw += .06; draw(p, Math.min(1, p.life * 1.6)); });
     raf = requestAnimationFrame(loop);
@@ -353,5 +382,6 @@ async function start() {
   ready = true; const before = cart.length;
   cart = cart.filter(x => find(x.id)?.inStock); if (cart.length !== before) toast('Some items in your cart are no longer available and were removed.');
   saveCart(); applySettings(); renderCats(); renderProducts(); renderRecent(); watch(); fromHash();
+  if (/^#(shop|categories|how|about)$/.test(location.hash)) $(location.hash).scrollIntoView({ behavior: 'instant' });
 }
 start();
