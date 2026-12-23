@@ -1,16 +1,27 @@
 {
+  "updated": "2026-12-23T08:21:13.153Z",
   "whatsapp": "94776265638",
+  "settings": {
+    "announcements": [
+      "Japanese finds, delivered across Sri Lanka",
+      "Order directly on WhatsApp"
+    ],
+    "delivery": "We deliver across Sri Lanka. Delivery charges and timing depend on your location, so please message us on WhatsApp to confirm.",
+    "payment": "Please message us on WhatsApp to confirm the available payment options for your order.",
+    "authenticity": "Please message us on WhatsApp and we will gladly share details about any product you are interested in.",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  },
   "products": [
     {
-      "id": "SKU-0001",
-      "name": "Japanese KitKat Flavors",
+      "id": "SKU-0003",
+      "name": "Nescafe Excella Fuwa Cafe Latte Instant Coffee",
       "category": "Foods & Beverages",
-      "price": 4500,
-      "oldPrice": 5200,
-      "badge": "Bestseller",
+      "price": 3200,
       "inStock": true,
-      "description": "Immerse yourself in our Japanese KitKat collection, where you'll find an array of unique and exclusive flavors only available in Japan. From the classic matcha green tea to the adventurous wasabi, each KitKat promises a delightful taste experience that captures the essence of Japanese innovation in confectionery.",
-      "image": "images/chocalate.jpg",
+      "description": "Nescafe Excella Fuwa Cafe Latte Instant Coffee, where indulgence meets convenience in every sip. Unveil the secret to irresistible latte goodness with our all-new Excella Fuwa Latte, crafted with care using Nestle's exclusive Silky Crema Recipe - a testament to our dedication to bringing you the finest coffee experience.",
+      "image": "images/nescafe_fuwa.jpg",
       "featured": true
     },
     {
@@ -25,13 +36,15 @@
       "featured": true
     },
     {
-      "id": "SKU-0003",
-      "name": "Nescafe Excella Fuwa Cafe Latte Instant Coffee",
+      "id": "SKU-0001",
+      "name": "Japanese KitKat Flavors",
       "category": "Foods & Beverages",
-      "price": 3200,
+      "price": 4500,
+      "oldPrice": 5200,
+      "badge": "Bestseller",
       "inStock": true,
-      "description": "Nescafe Excella Fuwa Cafe Latte Instant Coffee, where indulgence meets convenience in every sip. Unveil the secret to irresistible latte goodness with our all-new Excella Fuwa Latte, crafted with care using Nestle's exclusive Silky Crema Recipe - a testament to our dedication to bringing you the finest coffee experience.",
-      "image": "images/nescafe_fuwa.jpg",
+      "description": "Immerse yourself in our Japanese KitKat collection, where you'll find an array of unique and exclusive flavors only available in Japan. From the classic matcha green tea to the adventurous wasabi, each KitKat promises a delightful taste experience that captures the essence of Japanese innovation in confectionery.",
+      "image": "images/chocalate.jpg",
       "featured": true
     },
     {
